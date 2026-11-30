@@ -4,6 +4,5 @@
       - man-db
       - strace
       - which
-      - openbsd-netcat
       - lsof
     state: present
