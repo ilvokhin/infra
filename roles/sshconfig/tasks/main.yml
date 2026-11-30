@@ -18,6 +18,16 @@
   tags:
     - dotfiles
 
+- name: Copy athome helper to home directory
+  ansible.builtin.copy:
+    src: misc/dotfiles/ssh/athome
+    dest: '{{ sshconfig_homedir }}/.ssh/athome'
+    owner: '{{ sshconfig_user }}'
+    group: '{{ sshconfig_group }}'
+    mode: u+rwx,g-rw,o-rw
+  tags:
+    - dotfiles
+
 - name: Copy ssh rc to home directory
   ansible.builtin.copy:
     src: misc/dotfiles/ssh/rc

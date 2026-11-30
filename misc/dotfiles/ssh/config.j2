@@ -27,7 +27,7 @@ Host water
     Port 2223
     ForwardAgent yes
 
-Match Host mountain !exec "nc -z -w 1 -G 1 %h %p >/dev/null 2>&1"
+Match Host mountain,mountain.home.ilvokhin.com !exec "~/.ssh/athome %h"
 {% if inventory_hostname_short != "gate" %}
    ProxyJump gate
 {% endif %}
