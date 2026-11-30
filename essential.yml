@@ -3,6 +3,7 @@
   roles:
     - { role: users }
     - { role: minimal }
+    - { role: timesyncd }
     - { role: sshd }
     - { role: sudo }
     - { role: atop }
