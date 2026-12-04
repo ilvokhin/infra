@@ -3,14 +3,8 @@ TODO
 * Check errors for DigitalOcean snapshot creation.
 * Enable linters: ansible-lint, yamllint.
 * Enable IPv6 for wireguard.
-* Setup L2TP/IPsec VPN server.
 * Set correct hostname for each host.
 * Migrate from DigitalOcean snapshots to avoid vendor lock.
-
-
-DOTFILES
-
-Main idea is to manage dotfiles everywhere with ansible.
 
 
 REFERENCES
