@@ -1,6 +1,6 @@
 - name: Copy vimrc to home directory
   ansible.builtin.copy:
-    src: misc/dotfiles/vimrc
+    src: ../misc/dotfiles/vimrc
     dest: '{{ vimrc_homedir }}/.vimrc'
     owner: '{{ vimrc_user }}'
     group: '{{ vimrc_group }}'

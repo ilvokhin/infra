@@ -191,7 +191,7 @@
 
     - name: Copy template.cpp to home directory
       ansible.builtin.copy:
-        src: misc/dotfiles/templates/template.cpp
+        src: ../misc/dotfiles/templates/template.cpp
         dest: '{{ dotfiles_homedir }}/.templates/template.cpp'
         owner: '{{ dotfiles_user }}'
         group: '{{ dotfiles_group }}'
@@ -200,7 +200,7 @@
 
     - name: Copy benchmark.cpp to home directory
       ansible.builtin.copy:
-        src: misc/dotfiles/templates/benchmark.cpp
+        src: ../misc/dotfiles/templates/benchmark.cpp
         dest: '{{ dotfiles_homedir }}/.templates/benchmark.cpp'
         owner: '{{ dotfiles_user }}'
         group: '{{ dotfiles_group }}'
@@ -209,7 +209,7 @@
 
     - name: Copy template.py to home directory
       ansible.builtin.copy:
-        src: misc/dotfiles/templates/template.py
+        src: ../misc/dotfiles/templates/template.py
         dest: '{{ dotfiles_homedir }}/.templates/template.py'
         owner: '{{ dotfiles_user }}'
         group: '{{ dotfiles_group }}'

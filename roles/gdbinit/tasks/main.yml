@@ -1,6 +1,6 @@
 - name: Copy gdbinit to home directory
   ansible.builtin.copy:
-    src: misc/dotfiles/gdbinit
+    src: ../misc/dotfiles/gdbinit
     dest: '{{ gdbinit_homedir }}/.gdbinit'
     owner: '{{ gdbinit_user }}'
     group: '{{ gdbinit_group }}'

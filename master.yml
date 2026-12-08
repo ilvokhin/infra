@@ -1,6 +1,6 @@
-- ansible.builtin.import_playbook: essential.yml
-- ansible.builtin.import_playbook: net.yml
-- ansible.builtin.import_playbook: shell.yml
-- ansible.builtin.import_playbook: web.yml
-- ansible.builtin.import_playbook: mail.yml
-- ansible.builtin.import_playbook: vpn.yml
+- ansible.builtin.import_playbook: playbooks/essential.yml
+- ansible.builtin.import_playbook: playbooks/net.yml
+- ansible.builtin.import_playbook: playbooks/shell.yml
+- ansible.builtin.import_playbook: playbooks/web.yml
+- ansible.builtin.import_playbook: playbooks/mail.yml
+- ansible.builtin.import_playbook: playbooks/vpn.yml

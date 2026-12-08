@@ -10,7 +10,7 @@
 
 - name: Copy wireguard config files to home directory
   ansible.builtin.copy:
-    src: misc/dotfiles/wireguard/{{ item }}
+    src: ../misc/dotfiles/wireguard/{{ item }}
     dest: '{{ wgconfig_homedir }}/.wireguard/{{ item }}'
     owner: '{{ wgconfig_user }}'
     group: '{{ wgconfig_group }}'
@@ -23,7 +23,7 @@
 
 - name: Copy wireguard scripts to home directory
   ansible.builtin.copy:
-    src: misc/dotfiles/wireguard/{{ item }}
+    src: ../misc/dotfiles/wireguard/{{ item }}
     dest: '{{ wgconfig_homedir }}/.wireguard/{{ item }}'
     owner: '{{ wgconfig_user }}'
     group: '{{ wgconfig_group }}'

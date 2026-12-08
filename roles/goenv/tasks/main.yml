@@ -24,7 +24,7 @@
 
 - name: Configure go enviroment
   ansible.builtin.template:
-    src: misc/dotfiles/goenv.j2
+    src: ../misc/dotfiles/goenv.j2
     dest: '{{ goenv_conf_dir }}/env'
     owner: '{{ goenv_user }}'
     group: '{{ goenv_group }}'

@@ -14,7 +14,7 @@
     state: present
     key: "{{ lookup('file', item) }}"
   with_fileglob:
-    - misc/pubkeys/d/*.pub
+    - ../misc/pubkeys/d/*.pub
   tags:
     - dotfiles
 
@@ -41,7 +41,7 @@
     state: present
     key: "{{ lookup('file', item) }}"
   with_fileglob:
-    - misc/pubkeys/a/*.pub
+    - ../misc/pubkeys/a/*.pub
   when: inventory_hostname in groups['home']
   tags:
     - dotfiles

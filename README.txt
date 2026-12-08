@@ -16,20 +16,20 @@ $ ansible-playbook master.yml
 
 Alternatively use specific playbook to setup only part of the system.
 
-$ ansible-playbook essential.yml
-$ ansible-playbook net.yml
-$ ansible-playbook shell.yml
-$ ansible-playbook web.yml
-$ ansible-playbook mail.yml
-$ ansible-playbook vpn.yml
-$ ansible-playbook dev.yml
+$ ansible-playbook playbooks/essential.yml
+$ ansible-playbook playbooks/net.yml
+$ ansible-playbook playbooks/shell.yml
+$ ansible-playbook playbooks/web.yml
+$ ansible-playbook playbooks/mail.yml
+$ ansible-playbook playbooks/vpn.yml
+$ ansible-playbook playbooks/dev.yml
 
 
 UPGRADE
 
 Upgrade all packages on Ansible managed systems.
 
-$ ansible-playbook sysupgrade.yml
+$ ansible-playbook playbooks/sysupgrade.yml
 
 
 DOTFILES
@@ -39,7 +39,7 @@ install dotfiles to localhost without decrypting Ansible Vault.
 
 $ touch /tmp/ansible.cfg
 $ ANSIBLE_CONFIG=/tmp/ansible.cfg \
-    ansible-playbook dotfiles.yml \
+    ansible-playbook playbooks/dotfiles.yml \
     --extra-vars "user=`whoami`"
 
 

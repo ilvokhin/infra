@@ -1,6 +1,6 @@
 - name: Copy muttrc to home directory
   ansible.builtin.copy:
-    src: misc/dotfiles/muttrc
+    src: ../misc/dotfiles/muttrc
     dest: '{{ muttrc_homedir }}/.muttrc'
     owner: '{{ muttrc_user }}'
     group: '{{ muttrc_group }}'

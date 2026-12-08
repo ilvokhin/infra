@@ -11,7 +11,7 @@
   vars:
     digitalocean_api_url: https://api.digitalocean.com/v2
   vars_files:
-    - misc/secrets/digitalocean.yml
+    - ../misc/secrets/digitalocean.yml
   roles:
     - { role: shutdown }
     - { role: snapshot }
