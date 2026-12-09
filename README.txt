@@ -14,15 +14,10 @@ Use master playbook to setup everything in one go.
 
 $ ansible-playbook master.yml
 
-Alternatively use specific playbook to setup only part of the system.
+Alternatively use specific playbook to setup only part of the system, for
+example for essential.yml.
 
 $ ansible-playbook playbooks/essential.yml
-$ ansible-playbook playbooks/net.yml
-$ ansible-playbook playbooks/shell.yml
-$ ansible-playbook playbooks/web.yml
-$ ansible-playbook playbooks/mail.yml
-$ ansible-playbook playbooks/vpn.yml
-$ ansible-playbook playbooks/dev.yml
 
 
 UPGRADE
