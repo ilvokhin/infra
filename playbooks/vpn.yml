@@ -4,3 +4,4 @@
     - { role: wgvpn }
     - { role: wgtor }
     - { role: tor }
+    - { role: sshtunnel }
