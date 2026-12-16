@@ -6,4 +6,5 @@
       - which
       - lsof
       - openbsd-netcat
+      - bind
     state: present
