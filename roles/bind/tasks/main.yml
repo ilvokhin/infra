@@ -1,6 +1,6 @@
-- name: Install netcat
+- name: Install bind
   ansible.builtin.package:
     name:
-      - openbsd-netcat
+      - bind
     state: present
   when: ansible_os_family != "Darwin"

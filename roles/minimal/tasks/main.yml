@@ -5,4 +5,5 @@
       - strace
       - which
       - lsof
+      - openbsd-netcat
     state: present
