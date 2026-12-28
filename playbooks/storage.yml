@@ -1,0 +1,4 @@
+- name: Setup storage machines
+  hosts: storage
+  roles:
+    - { role: timemachine }

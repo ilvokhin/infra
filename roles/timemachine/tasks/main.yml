@@ -1,0 +1,63 @@
+- name: Install samba package
+  ansible.builtin.package:
+    name:
+      - samba
+    state: present
+
+- name: Create timemachine group
+  ansible.builtin.group:
+    name: timemachine
+    state: present
+
+- name: Create timemachine directory
+  ansible.builtin.file:
+    path: /srv/data/timemachine
+    state: directory
+    owner: root
+    group: timemachine
+    mode: u+rwx,g+rwx,o+rx
+
+# TODO: need to fix groups in users role.
+- name: Add users to timemachine group
+  ansible.builtin.user:
+    name: '{{ item.username }}'
+    groups: timemachine
+    append: true
+  loop: '{{ timemachine_users }}'
+  # Dict timemachine_users contains passwords, disable logging to hide
+  # sensitive data.
+  no_log: true
+
+- name: Fetch current smb users
+  ansible.builtin.command: pdbedit -L
+  changed_when: false
+  failed_when: false
+  register: smb_users
+
+- name: Set samba password for timemachine users
+  ansible.builtin.command:
+    cmd: smbpasswd -s -a {{ item.username }}
+    stdin: |
+      {{ item.password }}
+      {{ item.password }}
+  when:
+    - item.username not in smb_users.stdout
+  loop: '{{ timemachine_users }}'
+  no_log: true
+
+- name: Configure samba
+  ansible.builtin.template:
+    src: templates/smb.conf.j2
+    dest: /etc/samba/smb.conf
+    owner: root
+    group: root
+    mode: u+rw,g+r,o+r
+  notify:
+    - Check samba config
+    - Reload smb
+
+- name: Enable smb systemd service
+  ansible.builtin.service:
+    name: smb
+    enabled: true
+    state: started

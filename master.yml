@@ -5,3 +5,4 @@
 - ansible.builtin.import_playbook: playbooks/mail.yml
 - ansible.builtin.import_playbook: playbooks/vpn.yml
 - ansible.builtin.import_playbook: playbooks/dev.yml
+- ansible.builtin.import_playbook: playbooks/storage.yml

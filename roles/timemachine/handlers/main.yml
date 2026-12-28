@@ -1,0 +1,7 @@
+- name: Reload smb
+  ansible.builtin.service:
+    name: smb
+    state: reloaded
+
+- name: Check samba config
+  ansible.builtin.command: testparm --suppress-prompt

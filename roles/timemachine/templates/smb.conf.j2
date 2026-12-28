@@ -1,0 +1,12 @@
+[timemachine]
+    comment = Time Machine
+    path = /srv/data/timemachine
+    browseable = yes
+    writable = yes
+    valid users = {{ timemachine_users | map(attribute="username") | join(" ") }}
+    create mask = 0600
+    directory mask = 0700
+    spotlight = yes
+    vfs objects = fruit streams_xattr
+    fruit:aapl = yes
+    fruit:time machine = yes
