@@ -5,7 +5,8 @@
     owner: root
     group: systemd-network
     mode: u+rw,g+r,o-rw
-  notify: Reload systemd-networkd
+  notify:
+    - Reload systemd-networkd
 
 - name: Configure wgnet0 network
   ansible.builtin.template:
@@ -14,4 +15,5 @@
     owner: root
     group: systemd-network
     mode: u+rw,g+r,o+r
-  notify: Reload systemd-networkd
+  notify:
+    - Reload systemd-networkd

@@ -5,7 +5,8 @@
     owner: root
     group: systemd-network
     mode: u+rw,g+r,o-rw
-  notify: Reload systemd-networkd
+  notify:
+    - Reload systemd-networkd
 
 - name: Configure wgtor0 network
   ansible.builtin.copy:
@@ -14,7 +15,8 @@
     owner: root
     group: systemd-network
     mode: u+rw,g+r,o+r
-  notify: Reload systemd-networkd
+  notify:
+    - Reload systemd-networkd
 
 - name: Configure nftables for wgtor0
   ansible.builtin.copy:
