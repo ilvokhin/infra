@@ -61,3 +61,10 @@
     name: nginx
     enabled: true
     state: started
+
+# Group http is required to deploy websites with rsync under personal username.
+- name: Add Dmitry Ilvokhin to http group
+  ansible.builtin.user:
+    name: d
+    groups: http
+    append: true

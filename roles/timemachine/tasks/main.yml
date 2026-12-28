@@ -17,7 +17,6 @@
     group: timemachine
     mode: u+rwx,g+rwx,o+rx
 
-# TODO: need to fix groups in users role.
 - name: Add users to timemachine group
   ansible.builtin.user:
     name: '{{ item.username }}'

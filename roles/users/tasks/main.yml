@@ -9,11 +9,6 @@
   ansible.builtin.user:
     name: d
     home: /home/d
-    groups:
-      - wheel
-      # Group http required to deploy websites with rsync under personal
-      # username.
-      - http
 
 - name: Create user for Anastasiia Semenova
   ansible.builtin.user:

@@ -29,3 +29,9 @@
     owner: root
     group: root
     mode: u+r,g+r,o-rwx
+
+- name: Add Dmitry Ilvokhin to wheel group
+  ansible.builtin.user:
+    name: d
+    groups: wheel
+    append: true
